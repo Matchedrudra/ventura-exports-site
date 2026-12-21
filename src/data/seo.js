@@ -84,7 +84,7 @@ export const pages = {
   '/contact': {
     title: 'Contact Ventura Exports | Textile Yarns, Fabrics & Accessories',
     description:
-      'Contact Ventura Exports in Gujarat, India. Email info@venturaexports.in, call or WhatsApp +91 81609 59023, or send a textile enquiry.',
+      'Contact Ventura Exports in Gujarat, India. Email patelrudra@venturaexports.in, call or WhatsApp +91 81609 59023, or send a textile enquiry.',
     crumb: 'Contact',
   },
   '/request-a-quote': {

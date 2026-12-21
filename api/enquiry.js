@@ -4,7 +4,7 @@
 // Required environment variables (see .env.example):
 //   RESEND_API_KEY   — Resend API key
 //   ENQUIRY_FROM     — verified sender, e.g. "Ventura Exports <enquiries@venturaexports.in>"
-//   ENQUIRY_TO       — destination, e.g. info@venturaexports.in
+//   ENQUIRY_TO       — destination, e.g. patelrudra@venturaexports.in
 // Optional:
 //   ENQUIRY_CC       — comma-separated extra recipients
 //   ENQUIRY_TOKEN    — shared secret for server-to-server callers; if set, a
@@ -351,7 +351,7 @@ export default async function handler(req, res) {
 
   const apiKey = process.env.RESEND_API_KEY
   const from = process.env.ENQUIRY_FROM || 'Ventura Exports <onboarding@resend.dev>'
-  const to = process.env.ENQUIRY_TO || 'info@venturaexports.in'
+  const to = process.env.ENQUIRY_TO || 'patelrudra@venturaexports.in'
   const cc = (process.env.ENQUIRY_CC || '')
     .split(',')
     .map((s) => s.trim())

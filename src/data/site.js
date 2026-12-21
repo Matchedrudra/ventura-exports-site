@@ -16,7 +16,7 @@ export const site = {
 }
 
 export const contact = {
-  email: 'info@venturaexports.in',
+  email: 'patelrudra@venturaexports.in',
   phone: '8160959023',
   phoneDisplay: '+91 81609 59023',
   phoneHref: 'tel:+918160959023',
