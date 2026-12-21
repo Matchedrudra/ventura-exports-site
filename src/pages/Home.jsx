@@ -4,7 +4,6 @@ import { AboutIntro } from '../components/home/AboutIntro'
 import { YarnDivision } from '../components/home/YarnDivision'
 import { FabricsDivision } from '../components/home/FabricsDivision'
 import { AccessoriesDivision } from '../components/home/AccessoriesDivision'
-import { AdditionalCapabilities } from '../components/home/AdditionalCapabilities'
 import { ClosingContact } from '../components/home/ClosingContact'
 import { IndiaSourcing } from '../components/home/IndiaSourcing'
 import { TailoredSpecs } from '../components/home/TailoredSpecs'
@@ -25,7 +24,6 @@ export default function Home() {
       <TailoredSpecs />
       <Approach />
       <IndiaSourcing />
-      <AdditionalCapabilities />
       <ClosingContact />
     </>
   )

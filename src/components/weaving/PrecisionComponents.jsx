@@ -460,7 +460,7 @@ function Compatibility() {
 
 /* ───────────────────────── G. Leno healds / drop wires ───────────────────────── */
 
-function OtherProducts() {
+function LenoAndDropWires() {
   const items = [
     {
       id: 'leno-healds',
@@ -558,7 +558,7 @@ export function PrecisionComponents() {
         <DimensionTables />
         <EyeSizeTable />
         <Compatibility />
-        <OtherProducts />
+        <LenoAndDropWires />
         <CatalogueBand />
       </Container>
     </section>

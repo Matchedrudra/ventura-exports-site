@@ -1,6 +1,6 @@
 /*
  * Line diagrams of yarn cone formats and export-carton arrangements, drawn
- * in the same single-weight navy line style as the FIBC construction icons.
+ * in a single-weight navy line style.
  * They illustrate the *kinds* of configuration a buyer can specify — not a
  * product range or fixed dimensions.
  */

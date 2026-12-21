@@ -14,8 +14,7 @@ export function Footer() {
               {site.tagline}
             </p>
             <p className="mt-4 max-w-xs text-[0.88rem] leading-relaxed text-ivory/55">
-              Indian textile yarn, fabrics and weaving accessories supplier — customised
-              specifications and export coordination.
+              {site.summary}
             </p>
           </div>
 

@@ -7,7 +7,7 @@
  *
  * This writes a static `dist/<route>/index.html` for every route with the
  * correct head tags and a BreadcrumbList baked in, from the same data the app
- * uses (src/data/seo.js, src/data/products.js). The SPA still boots and renders
+ * uses (src/data/seo.js). The SPA still boots and renders
  * the route body on top — this only fixes the crawlable/shareable metadata.
  *
  * It must never fail the build: any error is logged and the process exits 0.
@@ -22,9 +22,7 @@ import {
   DEFAULT_IMAGE,
   DEFAULT_IMAGE_ALT,
   breadcrumbLd,
-  productSeo,
 } from '../src/data/seo.js'
-import { products } from '../src/data/products.js'
 
 const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist')
 
@@ -43,7 +41,6 @@ function entries() {
       imageAlt: p.imageAlt,
       crumbs: [{ name: 'Home', path: '/' }, { name: p.crumb, path }],
     }))
-  for (const product of products) list.push(productSeo(product))
   return list
 }
 

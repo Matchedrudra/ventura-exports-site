@@ -141,17 +141,28 @@ const home = readFileSync(join(DIST, 'index.html'), 'utf8')
 tag(home, /<title>([\s\S]*?)<\/title>/) === HOME_TITLE ? ok('home title is the required title') : fail('home title differs from required')
 metaName(home, 'description') === HOME_DESCRIPTION ? ok('home description is the required description') : fail('home description differs from required')
 const identityText = `${HOME_TITLE} ${HOME_DESCRIPTION}`
-const secondaryLed = /fibc|jumbo|packaging/i.test(identityText)
-secondaryLed ? fail('FIBC/packaging appears in the home title/description') : ok('no FIBC/packaging in home title or description')
+const removedLed = /fibc|jumbo|spice|agro|packaging/i.test(identityText)
+removedLed ? fail('a removed category or packaging term appears in the home title/description') : ok('home title/description are textile-only')
 
-// secondary products must never lead a core page's title
-for (const u of urls) {
-  const path = u.replace(SITE_URL, '') || '/'
-  if (['/', '/about', '/yarns', '/fabrics', '/weaving-accessories', '/contact'].includes(path)) {
-    const t = tag(readFileSync(path === '/' ? join(DIST, 'index.html') : join(DIST, path, 'index.html'), 'utf8'), /<title>([\s\S]*?)<\/title>/) || ''
-    if (/fibc|jumbo|spice/i.test(t)) fail(`${path} title mentions a secondary product`)
-  }
+// ── textile-only: nothing about removed categories may ship ────────────────
+console.log('\ntextile-only scan of everything in dist/')
+import { readdirSync, statSync } from 'node:fs'
+const REMOVED = /fibc|jumbo bag|\bspices?\b|agro commodit|dehydrated (?:onion|garlic)|other products|woven bags?\b|jute|corrugated|filter bags?|bopp/i
+const walk = (d) => readdirSync(d).flatMap((f) => {
+  const p = join(d, f)
+  return statSync(p).isDirectory() ? walk(p) : [p]
+})
+let scanned = 0
+for (const f of walk(DIST).filter((f) => /\.(html|js|json|xml|txt|webmanifest|css)$/.test(f))) {
+  scanned += 1
+  const m = readFileSync(f, 'utf8').match(REMOVED)
+  if (m) fail(`${f}: mentions "${m[0]}"`)
 }
+console.log(`  scanned ${scanned} files`)
+const gone = urls.filter((u) => /\/(products|other-products)(\/|$)/.test(u))
+gone.length ? fail(`sitemap still lists removed URLs: ${gone.join(', ')}`) : ok('no removed URLs in the sitemap')
+const stale = walk(DIST).filter((f) => /dist\/(products|other-products)(\/|$)/.test(f))
+stale.length ? fail(`stale pages in dist: ${stale.slice(0, 3).join(', ')}`) : ok('no product or other-products pages in dist')
 
 console.log(`\n${failures === 0 ? 'PASS' : 'FAIL'} — ${failures} failure(s), ${warnings} warning(s)\n`)
 process.exit(failures === 0 ? 0 : 1)

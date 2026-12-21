@@ -59,8 +59,8 @@ export default function About() {
                 <Reveal delay={0.1}>
                   <p>
                     We source and coordinate supply through our Indian manufacturing partners, matching each
-                    order to the partner best suited to it. Alongside yarns and fabrics, we also source textile accessories and weaving
-                    components, industrial packaging and agro commodities on enquiry.
+                    order to the partner best suited to it — across yarns, fabrics and weaving
+                    accessories.
                   </p>
                 </Reveal>
               </div>

@@ -55,7 +55,7 @@ export function Hero() {
         <div className="max-w-[36rem]">
           <p
             className={cn(
-              'flex items-center gap-3 text-[0.66rem] font-semibold uppercase leading-none tracking-[0.22em] text-gold-soft',
+              'flex items-center gap-3 text-[0.66rem] font-semibold uppercase leading-[1.8] tracking-[0.22em] text-gold-soft',
               rise(0.3).className,
             )}
             style={rise(0.3).style}

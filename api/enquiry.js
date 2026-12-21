@@ -108,34 +108,6 @@ const PRODUCT_TYPES = {
     'Other Weaving Machinery Accessories',
     'Technical Catalogue Request',
   ],
-  'FIBC Bags': [
-    'Standard Bag',
-    'U-Panel Bag',
-    'Circular Bag',
-    'Baffle Bag (Q-Bag)',
-    'Tunnel Lift Bag',
-    'Full Loop Bag',
-    'Conductive Bag (Type-C)',
-    'Dissipative Bag (Type-D)',
-    'Other / not sure yet',
-  ],
-  'Spices & Agro Commodities': [
-    'Indian Spices',
-    'Dehydrated Onion',
-    'Dehydrated Garlic',
-    'Other Agricultural Commodity',
-  ],
-  'Other Products': [
-    'PP & HDPE Woven Bags',
-    'BOPP Laminated Bags',
-    'Jute Bags',
-    'Packaging Tapes',
-    'Corrugated Boxes & Cartons',
-    'Customized Woven Packaging',
-    'Industrial Filter Bags',
-    'Industrial & Specialized Packaging',
-    'Other Product',
-  ],
 }
 const CATEGORY_OPTIONS = Object.keys(PRODUCT_TYPES)
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -181,14 +153,6 @@ const FIELD_LABELS = {
   quantity: 'Quantity',
   packaging: 'Preferred packaging',
   dimensions: 'Dimensions',
-  swl: 'SWL / Capacity',
-  filling: 'Filling',
-  discharge: 'Discharge',
-  liner: 'Liner',
-  lamination: 'Lamination',
-  printing: 'Printing',
-  application: 'Application',
-  operatingTemp: 'Operating temperature',
   destinationCountry: 'Destination country',
   destinationPort: 'Destination port / city',
 }
@@ -197,8 +161,7 @@ const FIELD_LABELS = {
 const PRODUCT_FIELDS = [
   'category', 'product', 'specification', 'composition', 'yarnPly', 'spinning',
   'machineryType', 'material', 'gsm', 'width', 'construction', 'colour', 'finish', 'quantity', 'packaging',
-  'dimensions', 'swl', 'filling', 'discharge', 'liner', 'lamination', 'printing',
-  'application', 'operatingTemp',
+  'dimensions',
 ]
 
 const clean = (v) => String(v ?? '').trim()

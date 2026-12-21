@@ -4,14 +4,13 @@
 // the same tags into static HTML for crawlers and link previews) and by
 // scripts/generate-sitemap.mjs. Plain ESM with no imports so Node can load it.
 //
-// Positioning: textile yarns, fabrics and weaving accessories first;
-// FIBC / woven bags and agro products are secondary and only ever described as
-// such. Nothing here claims certifications, customers, statistics or owned
-// manufacturing.
+// Positioning: an India-based textile sourcing and export business — yarns,
+// fabrics and weaving accessories only. Nothing here claims certifications,
+// customers, statistics or owned manufacturing.
 
 export const SITE_URL = 'https://www.venturaexports.in'
 export const SITE_NAME = 'Ventura Exports'
-export const LAST_MODIFIED = '2026-11-09' // update when page content materially changes
+export const LAST_MODIFIED = '2026-12-21' // update when page content materially changes
 
 export const DEFAULT_IMAGE = '/og-image.jpg'
 export const DEFAULT_IMAGE_ALT =
@@ -22,14 +21,6 @@ export const HOME_DESCRIPTION =
   'Ventura Exports is an India-based textile supply and export company specialising in cotton yarn, polyester yarn, blended yarn, fabrics and precision weaving accessories for international markets.'
 
 const brand = (t) => `${t} | ${SITE_NAME}`
-
-/** Fit text to a meta-description length, cutting at a word boundary. */
-export function clip(text, max = 158) {
-  const t = String(text).replace(/\s+/g, ' ').trim()
-  if (t.length <= max) return t
-  const cut = t.slice(0, max - 1)
-  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:—-]+$/, '')}…`
-}
 
 export const pages = {
   '/': {
@@ -75,12 +66,6 @@ export const pages = {
     image: '/images/textile/cones-cartoning.jpg',
     imageAlt: 'A worker packing yarn cones into export cartons',
   },
-  '/other-products': {
-    title: brand('Additional Sourcing: FIBC, Woven Bags & Spices'),
-    description:
-      'Beyond its core textile range, Ventura Exports also serves selected requirements for FIBC jumbo bags, PP woven bags, Indian spices, and dehydrated onion and garlic.',
-    crumb: 'Other Products',
-  },
   '/contact': {
     title: 'Contact Ventura Exports | Textile Yarns, Fabrics & Accessories',
     description:
@@ -90,7 +75,7 @@ export const pages = {
   '/request-a-quote': {
     title: brand('Request a Quote'),
     description:
-      'Request a quote from Ventura Exports for yarns, fabrics, weaving accessories and other products. Share your specification, packaging and destination.',
+      'Request a quote from Ventura Exports for yarns, fabrics and weaving accessories. Share your specification, packaging and destination.',
     crumb: 'Request a Quote',
   },
 }
@@ -121,21 +106,4 @@ export function pageSeo(path) {
   if (!p) throw new Error(`No SEO entry for ${path}`)
   const crumbs = path === '/' ? [] : [{ name: 'Home', path: '/' }, { name: p.crumb, path }]
   return { path, title: p.title, description: p.description, image: p.image, imageAlt: p.imageAlt, crumbs }
-}
-
-/** SEO for a secondary-product detail page (FIBC, woven bags, etc.). */
-export function productSeo(product) {
-  const path = `/products/${product.slug}`
-  return {
-    path,
-    title: brand(product.name),
-    description: clip(product.summary),
-    image: product.image || undefined,
-    imageAlt: product.imageAlt || product.name,
-    crumbs: [
-      { name: 'Home', path: '/' },
-      { name: 'Other Products', path: '/other-products' },
-      { name: product.name, path },
-    ],
-  }
 }

@@ -6,13 +6,14 @@ export const site = {
   legalName: 'Ventura Exports',
   domain: 'venturaexports.in',
   url: 'https://www.venturaexports.in',
-  tagline: 'Your Global Textile Partner.',
-  taglineAlt: 'Indian Textile Excellence. Global Trade Partnerships.',
+  tagline: 'Indian Textile Sourcing. Global Supply.',
   label: '5+ years · Indian sourcing · Global supply',
   experience: '5+ years',
   descriptionShort:
     'Ventura Exports is an India-based textile supply and export company specialising in cotton yarn, polyester yarn, blended yarn, fabrics and precision weaving accessories for international markets.',
-  positioning: 'Indian Textile Yarn, Fabrics & Weaving Accessories Supplier',
+  positioning: 'Ventura Exports — Indian Textile Sourcing. Global Supply.',
+  summary:
+    'An India-based textile sourcing and export business connecting international buyers with Indian manufacturers.',
 }
 
 export const contact = {
@@ -45,9 +46,6 @@ export const footerNav = [
       { label: 'Speciality Yarns', to: '/yarns#other-yarns' },
       { label: 'Fabrics', to: '/fabrics' },
       { label: 'Weaving Accessories', to: '/weaving-accessories' },
-      { label: 'FIBC Bags', to: '/products/fibc-jumbo-bags' },
-      { label: 'Spices', to: '/other-products#agro' },
-      { label: 'Other Products', to: '/other-products' },
     ],
   },
   {

@@ -9,13 +9,8 @@ import {
   PRODUCT_TYPES,
   CATEGORY_YARNS,
   CATEGORY_FABRICS,
-  CATEGORY_FIBC,
   CATEGORY_WEAVING,
-  CATEGORY_AGRO,
-  CATEGORY_OTHER,
-  resolveLegacyProduct,
 } from '../../lib/validation'
-import { fibcOptions } from '../../data/products'
 import { contact } from '../../data/site'
 
 const EMPTY = {
@@ -40,14 +35,6 @@ const EMPTY = {
   quantity: '',
   packaging: '',
   dimensions: '',
-  swl: '',
-  filling: '',
-  discharge: '',
-  liner: '',
-  lamination: '',
-  printing: '',
-  application: '',
-  operatingTemp: '',
   destinationCountry: '',
   destinationPort: '',
   message: '',
@@ -57,12 +44,8 @@ const EMPTY = {
 // Everything that depends on the chosen category — cleared when it changes.
 const CATEGORY_KEYS = [
   'product', 'specification', 'composition', 'machineryType', 'material', 'yarnPly', 'spinning', 'gsm', 'width',
-  'construction', 'colour', 'finish', 'quantity', 'packaging', 'dimensions', 'swl',
-  'filling', 'discharge', 'liner', 'lamination', 'printing', 'application', 'operatingTemp',
+  'construction', 'colour', 'finish', 'quantity', 'packaging', 'dimensions',
 ]
-
-const fillingItems = fibcOptions.find((g) => g.key === 'filling')?.items ?? []
-const dischargeItems = fibcOptions.find((g) => g.key === 'discharge')?.items ?? []
 
 // Category-specific fields, rendered between the product type and quantity.
 const CATEGORY_FIELDS = {
@@ -89,45 +72,23 @@ const CATEGORY_FIELDS = {
     { name: 'dimensions', label: 'Dimensions', placeholder: 'As per your drawing or specification' },
     { name: 'material', label: 'Material', placeholder: 'Material required' },
   ],
-  [CATEGORY_FIBC]: [
-    { name: 'dimensions', label: 'Bag dimensions (mm)', placeholder: 'L x W x H' },
-    { name: 'swl', label: 'SWL / capacity', placeholder: 'e.g. 1000 kg / 1.2 m³' },
-    { name: 'liner', label: 'Liner requirement', placeholder: 'e.g. loose LDPE liner / none' },
-    { name: 'filling', label: 'Filling option', options: fillingItems },
-    { name: 'discharge', label: 'Discharge option', options: dischargeItems },
-    { name: 'printing', label: 'Printing requirement', placeholder: 'e.g. 1 colour / none' },
-  ],
-  [CATEGORY_AGRO]: [],
-  [CATEGORY_OTHER]: [
-    { name: 'dimensions', label: 'Dimensions', placeholder: 'Size / dimensions' },
-    { name: 'printing', label: 'Printing / branding', placeholder: 'Colours / artwork / none' },
-  ],
 }
 
 const TYPE_LABEL = {
   [CATEGORY_YARNS]: 'Yarn type',
   [CATEGORY_FABRICS]: 'Fabric type',
   [CATEGORY_WEAVING]: 'Product required',
-  [CATEGORY_FIBC]: 'FIBC bag type',
-  [CATEGORY_AGRO]: 'Product',
-  [CATEGORY_OTHER]: 'Product',
 }
 
 const QTY_PLACEHOLDER = {
   [CATEGORY_YARNS]: 'e.g. 10 tonnes, 1 x 20ft container',
   [CATEGORY_FABRICS]: 'e.g. 20,000 metres / 10 tonnes',
   [CATEGORY_WEAVING]: 'e.g. number of pieces / sets',
-  [CATEGORY_FIBC]: 'e.g. 5,000 bags / 1 x 40ft',
-  [CATEGORY_AGRO]: 'e.g. 5 tonnes',
-  [CATEGORY_OTHER]: 'e.g. 20,000 pieces',
 }
 
 const PACKAGING_PLACEHOLDER = {
   [CATEGORY_YARNS]: 'e.g. cone weight, cones per carton, labelling, palletised',
   [CATEGORY_FABRICS]: 'e.g. roll length, wrapping, labelling, palletised',
-  [CATEGORY_FIBC]: 'e.g. bales, pallets',
-  [CATEGORY_AGRO]: 'e.g. bag size, carton, labelling',
-  [CATEGORY_OTHER]: 'e.g. bundle, carton, pallet',
 }
 
 // Kept under Vercel's ~4.5 MB serverless request-body limit once base64-encoded.
@@ -144,18 +105,10 @@ function readFileAsBase64(file) {
 }
 
 function initialSelection(params, lockedCategory) {
-  if (lockedCategory) {
-    const type = params.get('type') || ''
-    return { category: lockedCategory, product: PRODUCT_TYPES[lockedCategory].includes(type) ? type : '' }
-  }
-  const category = params.get('category') || ''
-  if (CATEGORY_OPTIONS.includes(category)) {
-    const type = params.get('type') || ''
-    return { category, product: PRODUCT_TYPES[category].includes(type) ? type : '' }
-  }
-  const legacy = resolveLegacyProduct(params.get('product'))
-  if (legacy) return { category: legacy.category, product: legacy.type }
-  return { category: '', product: '' }
+  const category = lockedCategory || params.get('category') || ''
+  if (!CATEGORY_OPTIONS.includes(category)) return { category: '', product: '' }
+  const type = params.get('type') || ''
+  return { category, product: PRODUCT_TYPES[category].includes(type) ? type : '' }
 }
 
 /**
@@ -195,8 +148,6 @@ export function QuoteForm({ lockedCategory = null, submitLabel = 'Send enquiry',
   const types = category ? PRODUCT_TYPES[category] : []
   const extraFields = category ? CATEGORY_FIELDS[category] : []
   const isWeaving = category === CATEGORY_WEAVING
-  const hasSpecArea =
-    isWeaving || category === CATEGORY_AGRO || category === CATEGORY_OTHER || category === CATEGORY_FIBC
 
   const onFile = (e) => {
     const f = e.target.files?.[0]
@@ -489,7 +440,7 @@ export function QuoteForm({ lockedCategory = null, submitLabel = 'Send enquiry',
           </>
         )}
 
-        {hasSpecArea && (
+        {isWeaving && (
           <TextArea
             name="specification"
             label={isWeaving ? 'Technical specifications' : 'Specification / requirement'}

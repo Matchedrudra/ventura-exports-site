@@ -4,10 +4,7 @@
 
 export const CATEGORY_YARNS = 'Yarns'
 export const CATEGORY_FABRICS = 'Fabrics'
-export const CATEGORY_FIBC = 'FIBC Bags'
 export const CATEGORY_WEAVING = 'Textile Accessories & Weaving'
-export const CATEGORY_AGRO = 'Spices & Agro Commodities'
-export const CATEGORY_OTHER = 'Other Products'
 
 // category -> allowed product types (the "Product Type" dropdown)
 export const PRODUCT_TYPES = {
@@ -49,56 +46,9 @@ export const PRODUCT_TYPES = {
     'Other Weaving Machinery Accessories',
     'Technical Catalogue Request',
   ],
-  [CATEGORY_FIBC]: [
-    'Standard Bag',
-    'U-Panel Bag',
-    'Circular Bag',
-    'Baffle Bag (Q-Bag)',
-    'Tunnel Lift Bag',
-    'Full Loop Bag',
-    'Conductive Bag (Type-C)',
-    'Dissipative Bag (Type-D)',
-    'Other / not sure yet',
-  ],
-  [CATEGORY_AGRO]: [
-    'Indian Spices',
-    'Dehydrated Onion',
-    'Dehydrated Garlic',
-    'Other Agricultural Commodity',
-  ],
-  [CATEGORY_OTHER]: [
-    'PP & HDPE Woven Bags',
-    'BOPP Laminated Bags',
-    'Jute Bags',
-    'Packaging Tapes',
-    'Corrugated Boxes & Cartons',
-    'Customized Woven Packaging',
-    'Industrial Filter Bags',
-    'Industrial & Specialized Packaging',
-    'Other Product',
-  ],
 }
 
 export const CATEGORY_OPTIONS = Object.keys(PRODUCT_TYPES)
-
-// Older deep links used ?product=<label>; map them onto category + type.
-export function resolveLegacyProduct(label) {
-  if (!label) return null
-  if (label === 'FIBC / Jumbo Bags') return { category: CATEGORY_FIBC, type: '' }
-  const other = {
-    'PP & HDPE Woven Bags': 'PP & HDPE Woven Bags',
-    'BOPP Laminated Bags': 'BOPP Laminated Bags',
-    'Jute Bags': 'Jute Bags',
-    'Packaging Tapes': 'Packaging Tapes',
-    'Corrugated Boxes & Cartons': 'Corrugated Boxes & Cartons',
-    'Customized Woven Packaging': 'Customized Woven Packaging',
-    'Industrial Filter Bags': 'Industrial Filter Bags',
-    'Industrial & Specialized Packaging': 'Industrial & Specialized Packaging',
-  }
-  if (other[label]) return { category: CATEGORY_OTHER, type: other[label] }
-  if (label === 'Other Packaging Requirement') return { category: CATEGORY_OTHER, type: 'Other Product' }
-  return null
-}
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 

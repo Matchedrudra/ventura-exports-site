@@ -2,9 +2,8 @@
 
 Marketing and enquiry website for **Ventura Exports** — an India-based export and
 sourcing company connecting international buyers with reliable Indian
-manufacturing partners. Core business: **cotton, polyester and blended yarns,
-fabrics and precision weaving accessories**. Secondary only: FIBC and woven bags,
-and agro products (spices, dehydrated onion and garlic).
+manufacturing partners. The range is textiles only: **yarns, fabrics and textile
+accessories & weaving components**.
 
 **Stack:** React 18 · Vite 5 · Tailwind CSS 3 · React Router 6 · a Vercel
 serverless function for the enquiry email (Resend). No CSS/animation frameworks —
@@ -50,25 +49,21 @@ src/
     home/                  Hero, AboutIntro, YarnDivision, FabricsDivision,
                            AdditionalCapabilities, IndiaSourcing (map)
     textile/               ConePackaging, ConeDiagrams, Approach
-    products/             SpecTable, OptionGroup, FibcTypeCard
     quote/                QuoteForm (category-driven), Field
-  data/                    textiles (yarns/fabrics/packaging/approach) · products
-                           (packaging) · site
+  data/                    textiles (yarns/fabrics/accessories/approach) · skew
+                           (weaving components catalogue) · seo · site
   hooks/                   usePrefersReducedMotion · useScrollTop (hash-aware)
   lib/                     cn · validation  (shared by form + API)
   pages/                   Home, About, Yarns, Fabrics, OtherProducts,
                            ProductDetail, QualityPackaging, Quote, Contact, NotFound
 ```
 
-Routes: `/`, `/about`, `/yarns`, `/fabrics`, `/weaving-accessories`, `/other-products`,
-`/products/:slug` (packaging detail pages), `/quality-packaging`,
-`/request-a-quote`, `/contact`. Legacy `/products`, `/quality`, `/how-we-work`
-and `/markets` redirect.
+Routes: `/`, `/about`, `/yarns`, `/fabrics`, `/weaving-accessories`,
+`/quality-packaging`, `/request-a-quote`, `/contact`. Retired URLs (`/products`,
+`/products/*`, `/other-products`, `/quality`, `/how-we-work`, `/markets`)
+301-redirect in `vercel.json`.
 
-Packaging product content in `src/data/products.js` is the single source of truth for the detail pages. Textile content lives in `src/data/textiles.js`; nothing there claims stock, certifications or facilities. The packaging notes: FIBC
-construction types, safe working loads, safety factors and technical options come
-from the manufacturing partner's reference catalogue; woven‑sack specifications
-are intentionally left as "confirmed per specification" and agreed per enquiry.
+Textile content lives in `src/data/textiles.js` and the weaving-accessories catalogue data in `src/data/skew.js`; nothing there claims stock, certifications or facilities.
 
 ---
 
@@ -87,8 +82,8 @@ npm run build && npm run seo:audit   # checks titles, descriptions, canonicals, 
 
 Organization and WebSite JSON-LD live in `index.html`; BreadcrumbList is added
 per route. Legacy URLs (`/products`, `/quality`, `/how-we-work`, `/markets`)
-301-redirect in `vercel.json`. Textiles (yarns, fabrics, weaving accessories)
-lead every title and description; FIBC, woven bags and spices stay secondary.
+301-redirect in `vercel.json`. Every title and description is about yarns,
+fabrics and weaving accessories.
 
 ---
 

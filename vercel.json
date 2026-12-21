@@ -6,7 +6,17 @@
   "redirects": [
     {
       "source": "/products",
-      "destination": "/other-products",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/products/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/other-products",
+      "destination": "/",
       "permanent": true
     },
     {

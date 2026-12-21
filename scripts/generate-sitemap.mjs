@@ -8,9 +8,8 @@
  */
 import { writeFileSync } from 'node:fs'
 import { sitemapPaths, absUrl, LAST_MODIFIED } from '../src/data/seo.js'
-import { products } from '../src/data/products.js'
 
-const paths = [...sitemapPaths, ...products.map((p) => `/products/${p.slug}`)]
+const paths = sitemapPaths
 const body = paths
   .map((p) => `  <url>\n    <loc>${absUrl(p)}</loc>\n    <lastmod>${LAST_MODIFIED}</lastmod>\n  </url>`)
   .join('\n')
