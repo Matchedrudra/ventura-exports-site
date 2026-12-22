@@ -30,9 +30,9 @@ export default function App() {
           <Route path="products/*" element={<Navigate to="/" replace />} />
           <Route path="quality-packaging" element={<QualityPackaging />} />
           <Route path="quality" element={<Navigate to="/quality-packaging" replace />} />
-          <Route path="how-we-work" element={<Navigate to="/quality-packaging#approach" replace />} />
-          <Route path="sourcing" element={<Navigate to="/quality-packaging#approach" replace />} />
-          <Route path="markets" element={<Navigate to="/#markets" replace />} />
+          <Route path="how-we-work" element={<Navigate to="/quality-packaging" replace />} />
+          <Route path="sourcing" element={<Navigate to="/quality-packaging" replace />} />
+          <Route path="markets" element={<Navigate to="/" replace />} />
           <Route path="request-a-quote" element={<Quote />} />
           <Route path="contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />

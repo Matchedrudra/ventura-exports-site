@@ -15,6 +15,12 @@ export function Layout() {
     <div className="flex min-h-screen flex-col">
       <a
         href="#main"
+        onClick={(e) => {
+          e.preventDefault()
+          const main = document.getElementById('main')
+          main?.setAttribute('tabindex', '-1')
+          main?.focus()
+        }}
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-ivory"
       >
         Skip to content

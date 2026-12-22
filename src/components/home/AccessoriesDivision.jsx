@@ -75,7 +75,7 @@ export function AccessoriesDivision() {
 
         <Reveal>
           <p className="mt-10 text-center text-[0.88rem] text-charcoal/80">
-            <Link to="/weaving-accessories#precision" className="whitespace-nowrap text-ink underline decoration-gold underline-offset-4 transition-colors hover:text-gold-deep">
+            <Link to="/weaving-accessories" state={{ scrollTo: 'precision' }} className="whitespace-nowrap text-ink underline decoration-gold underline-offset-4 transition-colors hover:text-gold-deep">
               Precision heald wires, leno healds and drop wires →
             </Link>
           </p>
@@ -83,7 +83,7 @@ export function AccessoriesDivision() {
             <Button to="/weaving-accessories" variant="outline">
               Explore weaving accessories
             </Button>
-            <Button to="/weaving-accessories#requirements" variant="link">
+            <Button to="/weaving-accessories" state={{ scrollTo: 'requirements' }} variant="link">
               Send a product enquiry
             </Button>
           </div>

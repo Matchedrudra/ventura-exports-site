@@ -111,7 +111,7 @@ for (const u of urls) {
     const need = ['name', 'url', 'logo', 'email']
     const miss = need.filter((k) => !org[k])
     miss.length ? fail(`Organization missing ${miss.join(', ')}`) : ok('Organization JSON-LD valid')
-    org.email === 'patelrudra@venturaexports.in' ? ok('Organization email = patelrudra@venturaexports.in') : fail(`Organization email ${org.email}`)
+    org.email === 'tanish@venturaexports.in' ? ok('Organization email = tanish@venturaexports.in') : fail(`Organization email ${org.email}`)
     site.name && site.url ? ok('WebSite JSON-LD valid') : fail('WebSite missing name/url')
   }
   const crumbs = byType('BreadcrumbList')
@@ -125,7 +125,8 @@ for (const u of urls) {
 
   // hygiene
   if (/vercel\.app|localhost:/.test(html)) fail('temporary/dev URL found in HTML')
-  if (/\b(rudra|info)@venturaexports/i.test(html)) fail('retired email address found')
+  if (/\b(patelrudra|rudra|info)@venturaexports/i.test(html)) fail('retired email address found')
+  if (/81609|"telephone"|href="tel:/i.test(html)) fail('phone number found')
 }
 
 // ── uniqueness ─────────────────────────────────────────────────────────────

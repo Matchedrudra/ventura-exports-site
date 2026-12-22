@@ -29,6 +29,7 @@ export function Footer() {
                     <li key={link.label}>
                       <Link
                         to={link.to}
+                        state={link.state}
                         className="text-[0.9rem] text-ivory/75 transition-colors duration-300 hover:text-gold-soft"
                       >
                         {link.label}
@@ -46,11 +47,6 @@ export function Footer() {
               <li>
                 <a href={`mailto:${contact.email}`} className="transition-colors hover:text-gold-soft">
                   {contact.email}
-                </a>
-              </li>
-              <li>
-                <a href={contact.phoneHref} className="transition-colors hover:text-gold-soft">
-                  {contact.phoneDisplay}
                 </a>
               </li>
               <li className="text-ivory/60">{contact.location}</li>

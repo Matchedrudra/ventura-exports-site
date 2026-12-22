@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useLocation, useSearchParams } from 'react-router-dom'
 import { TextField, SelectField, TextArea, FieldSet } from './Field'
 import { Turnstile, turnstileEnabled } from './Turnstile'
 import { Button } from '../ui/Button'
@@ -104,10 +104,10 @@ function readFileAsBase64(file) {
   })
 }
 
-function initialSelection(params, lockedCategory) {
+function initialSelection(params, lockedCategory, requestedType) {
   const category = lockedCategory || params.get('category') || ''
   if (!CATEGORY_OPTIONS.includes(category)) return { category: '', product: '' }
-  const type = params.get('type') || ''
+  const type = requestedType || params.get('type') || ''
   return { category, product: PRODUCT_TYPES[category].includes(type) ? type : '' }
 }
 
@@ -121,8 +121,9 @@ function initialSelection(params, lockedCategory) {
  */
 export function QuoteForm({ lockedCategory = null, submitLabel = 'Send enquiry', source = 'website-quote-form' }) {
   const [params] = useSearchParams()
+  const { state: navState, key: navKey } = useLocation()
 
-  const [values, setValues] = useState(() => ({ ...EMPTY, ...initialSelection(params, lockedCategory) }))
+  const [values, setValues] = useState(() => ({ ...EMPTY, ...initialSelection(params, lockedCategory, navState?.type) }))
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle') // idle | submitting | success | error
   const [serverMessage, setServerMessage] = useState('')
@@ -135,14 +136,14 @@ export function QuoteForm({ lockedCategory = null, submitLabel = 'Send enquiry',
   const mountedAt = useRef(Date.now())
   const onTurnstile = useCallback((t) => setTurnstileToken(t), [])
 
-  // A product button elsewhere on the page can change ?type= without remounting the form.
-  const typeParam = params.get('type') || ''
+  // A product button elsewhere on the page can pick a type without remounting the form.
+  const typeParam = navState?.type || params.get('type') || ''
   useEffect(() => {
     if (!lockedCategory || !typeParam) return
     if (PRODUCT_TYPES[lockedCategory].includes(typeParam)) {
       setValues((v) => (v.product === typeParam ? v : { ...v, product: typeParam }))
     }
-  }, [typeParam, lockedCategory])
+  }, [typeParam, lockedCategory, navKey])
 
   const category = values.category
   const types = category ? PRODUCT_TYPES[category] : []

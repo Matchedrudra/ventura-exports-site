@@ -47,7 +47,7 @@ export function FabricsDivision() {
                 <Button to="/fabrics" variant="solid">
                   Explore Fabrics
                 </Button>
-                <Button to="/fabrics#requirements" variant="link">
+                <Button to="/fabrics" state={{ scrollTo: 'requirements' }} variant="link">
                   Send a fabric enquiry
                 </Button>
               </div>

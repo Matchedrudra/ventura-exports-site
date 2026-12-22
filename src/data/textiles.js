@@ -319,14 +319,14 @@ export const weavingEnquiryFields = [
 /* ─── Homepage lists ────────────────────────────────────────────────── */
 
 export const yarnTypeList = [
-  { name: '100% Cotton Yarn', to: '/yarns#cotton-yarn' },
-  { name: 'Combed Cotton Yarn', to: '/yarns#cotton-yarn' },
-  { name: 'Carded Cotton Yarn', to: '/yarns#cotton-yarn' },
-  { name: 'Ring Spun Yarn', to: '/yarns#cotton-yarn' },
-  { name: 'Open End Yarn', to: '/yarns#cotton-yarn' },
-  { name: 'Compact Yarn', to: '/yarns#cotton-yarn' },
-  { name: 'Polyester Yarn', to: '/yarns#polyester-yarn' },
-  { name: 'Blended Yarn', to: '/yarns#blended-yarn' },
+  { name: '100% Cotton Yarn', to: '/yarns' },
+  { name: 'Combed Cotton Yarn', to: '/yarns' },
+  { name: 'Carded Cotton Yarn', to: '/yarns' },
+  { name: 'Ring Spun Yarn', to: '/yarns' },
+  { name: 'Open End Yarn', to: '/yarns' },
+  { name: 'Compact Yarn', to: '/yarns' },
+  { name: 'Polyester Yarn', to: '/yarns' },
+  { name: 'Blended Yarn', to: '/yarns' },
 ]
 
 export const homeYarnCounts = ['20/1', '24/1', '30/1', '40/1', '20/2', '30/2']
@@ -340,11 +340,11 @@ export const fabricTypeList = [
 ]
 
 export const weavingTypeList = [
-  { name: 'Skew Reeds', to: '/weaving-accessories#skew-reeds' },
-  { name: 'Textile Healds', to: '/weaving-accessories#textile-healds' },
-  { name: 'Heald Frames', to: '/weaving-accessories#heald-frames' },
-  { name: 'Drop Wires', to: '/weaving-accessories#drop-wires' },
-  { name: 'Other Weaving Components', to: '/weaving-accessories#other-accessories' },
+  { name: 'Skew Reeds', to: '/weaving-accessories' },
+  { name: 'Textile Healds', to: '/weaving-accessories' },
+  { name: 'Heald Frames', to: '/weaving-accessories' },
+  { name: 'Drop Wires', to: '/weaving-accessories' },
+  { name: 'Other Weaving Components', to: '/weaving-accessories' },
 ]
 
 export const tailoredCapabilities = [

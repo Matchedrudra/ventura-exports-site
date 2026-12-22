@@ -22,7 +22,7 @@ export default function Fabrics() {
         title="Fabrics — Sourced for Diverse Applications."
         lead="Alongside yarns, Ventura Exports offers sourcing solutions for a range of textile fabrics through its Indian manufacturing network."
         aside={
-          <Button to="#requirements" variant="light">
+          <Button to="/fabrics" state={{ scrollTo: 'requirements' }} variant="light">
             Send a fabric enquiry
           </Button>
         }

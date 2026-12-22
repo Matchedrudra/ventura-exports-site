@@ -27,7 +27,7 @@ export default function WeavingAccessories() {
         title="Textile Accessories & Weaving Solutions."
         lead="Ventura Exports also offers sourcing of specialised textile machinery accessories and weaving components through its manufacturing and supplier network — so we can support textile manufacturers with more than raw materials."
         aside={
-          <Button to="#requirements" variant="light">
+          <Button to="/weaving-accessories" state={{ scrollTo: 'requirements' }} variant="light">
             Send a product enquiry
           </Button>
         }

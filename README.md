@@ -107,7 +107,7 @@ The handler (`api/enquiry.js`):
 |-------------------|----------|-------|
 | `RESEND_API_KEY`  | yes      | from <https://resend.com/api-keys>. `TEST_MODE` renders without sending. |
 | `ENQUIRY_FROM`    | yes      | e.g. `Ventura Exports <enquiries@venturaexports.in>` — the domain must be verified in Resend. |
-| `ENQUIRY_TO`      | yes      | `patelrudra@venturaexports.in` |
+| `ENQUIRY_TO`      | yes      | `tanish@venturaexports.in` |
 | `ENQUIRY_CC`      | no       | comma‑separated extra recipients |
 | `ENQUIRY_TOKEN`   | no       | if set, the client must send it as the `x-ventura-token` header |
 

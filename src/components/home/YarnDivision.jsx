@@ -101,7 +101,7 @@ export function YarnDivision() {
                 <Button to="/yarns" variant="light">
                   Explore Yarns
                 </Button>
-                <Button to="/yarns#requirements" variant="link" className="!text-ivory hover:!text-gold-soft">
+                <Button to="/yarns" state={{ scrollTo: 'requirements' }} variant="link" className="!text-ivory hover:!text-gold-soft">
                   Tell us your requirements
                 </Button>
               </div>

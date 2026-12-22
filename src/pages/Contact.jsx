@@ -8,8 +8,7 @@ import { pageSeo } from '../data/seo'
 
 const rows = [
   { label: 'Business email', value: contact.email, href: `mailto:${contact.email}` },
-  { label: 'Phone', value: contact.phoneDisplay, href: contact.phoneHref },
-  { label: 'WhatsApp', value: contact.phoneDisplay, href: contact.whatsappHref },
+  { label: 'WhatsApp', value: 'Chat with us', href: contact.whatsappHref },
   { label: 'Location', value: contact.location },
   { label: 'Hours', value: contact.hours },
   { label: 'Website', value: site.domain, href: site.url },
@@ -68,7 +67,7 @@ export default function Contact() {
                 <p className="mt-8 max-w-prose text-[0.86rem] leading-relaxed text-ink/50">
                   Ventura Exports is an India-based export and sourcing company, with {site.experience}{' '}
                   connecting international buyers with Indian manufacturing partners. Correspondence
-                  is by email, phone or WhatsApp.
+                  is by email or WhatsApp.
                 </p>
               </Reveal>
             </div>

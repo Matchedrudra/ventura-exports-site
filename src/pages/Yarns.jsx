@@ -25,7 +25,7 @@ export default function Yarns() {
         lead="We supply a range of textile yarns sourced from Indian manufacturing partners, catering to the requirements of textile mills, fabric manufacturers, knitting units and international distributors. From yarn counts and compositions to cone specifications and export packaging, we work towards meeting individual buyer requirements."
         aside={
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <Button to="#requirements" variant="light">
+            <Button to="/yarns" state={{ scrollTo: 'requirements' }} variant="light">
               Tell us your requirements
             </Button>
           </div>
@@ -171,7 +171,7 @@ export default function Yarns() {
                 lead="Specify cone size and weight, winding format, cones per carton, labelling and palletisation. We coordinate the arrangement with the manufacturing partner."
               />
               <div className="mt-8">
-                <Button to="/quality-packaging#packaging" variant="outline">
+                <Button to="/quality-packaging" state={{ scrollTo: 'packaging' }} variant="outline">
                   Cone &amp; packaging options
                 </Button>
               </div>

@@ -72,7 +72,7 @@ export function TailoredSpecs() {
               confirmed individually for each enquiry.
             </p>
             <div className="mt-8">
-              <Button to="/quality-packaging#packaging" variant="outline">
+              <Button to="/quality-packaging" state={{ scrollTo: 'packaging' }} variant="outline">
                 Cone &amp; packaging options
               </Button>
             </div>

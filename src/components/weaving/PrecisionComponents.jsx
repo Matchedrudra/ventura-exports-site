@@ -17,11 +17,10 @@ import {
 } from '../../data/skew'
 import { cn } from '../../lib/cn'
 
-/** Deep link into the page's own enquiry form with a product pre-selected. */
-export const enquiryLink = (type) => ({
-  pathname: '/weaving-accessories',
-  search: `?type=${encodeURIComponent(type)}`,
-  hash: '#requirements',
+/** Link props that open the page's own enquiry form with a product pre-selected. */
+const enquiryLink = (type) => ({
+  to: '/weaving-accessories',
+  state: { type, scrollTo: 'requirements' },
 })
 
 const CATALOGUE = 'Technical Catalogue Request'
@@ -115,10 +114,10 @@ function Intro() {
         </Reveal>
         <Reveal delay={0.12} className="lg:col-span-5 lg:col-start-8">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Button to={enquiryLink(CATALOGUE)} variant="solid">
+            <Button {...enquiryLink(CATALOGUE)} variant="solid">
               Request Technical Catalogue
             </Button>
-            <Button to={enquiryLink('Skew Heald Wires')} variant="outline">
+            <Button {...enquiryLink('Skew Heald Wires')} variant="outline">
               Enquire About a Product
             </Button>
           </div>
@@ -131,7 +130,7 @@ function Intro() {
       <RevealGroup className="mt-16 grid gap-5 sm:grid-cols-3 lg:mt-20 lg:gap-8" stagger={0.1}>
         {LINEUP.map((p) => (
           <RevealGroup.Item key={p.name}>
-            <Link to={enquiryLink(p.type)} className="group block">
+            <Link {...enquiryLink(p.type)} className="group block">
               <Figure src={p.src} alt={p.alt} ratio="4 / 5" fit="contain" zoom className="[&>div]:!bg-[#ececec]" />
               <span className="mt-4 flex items-baseline justify-between gap-4 border-t border-ink/15 pt-3">
                 <span className="font-serif text-[1.25rem] font-medium text-ink transition-transform duration-500 ease-editorial group-hover:translate-x-1">
@@ -204,7 +203,7 @@ function Range() {
                 <p className="mt-1 text-[0.72rem] uppercase tracking-[0.14em] text-charcoal/55">{p.note}</p>
               </div>
               <Link
-                to={enquiryLink(p.enquiry)}
+                {...enquiryLink(p.enquiry)}
                 className="group inline-flex items-center gap-2 whitespace-nowrap text-[0.78rem] font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:text-gold-deep"
               >
                 Enquire
@@ -495,7 +494,7 @@ function LenoAndDropWires() {
                 {it.types.map((t) => (
                   <Link
                     key={t}
-                    to={enquiryLink(t)}
+                    {...enquiryLink(t)}
                     className="group inline-flex items-center gap-2 text-[0.78rem] font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:text-gold-deep"
                   >
                     Enquire — {t}
@@ -531,10 +530,10 @@ function CatalogueBand() {
             </Reveal>
           </div>
           <Reveal delay={0.1} className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:col-span-5 lg:justify-end">
-            <Button to={enquiryLink(CATALOGUE)} variant="light">
+            <Button {...enquiryLink(CATALOGUE)} variant="light">
               Request Technical Catalogue
             </Button>
-            <Button to={enquiryLink('Skew Heald Wires')} variant="outlineLight">
+            <Button {...enquiryLink('Skew Heald Wires')} variant="outlineLight">
               Submit Machinery Requirements
             </Button>
           </Reveal>

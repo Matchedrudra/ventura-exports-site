@@ -17,10 +17,7 @@ export const site = {
 }
 
 export const contact = {
-  email: 'patelrudra@venturaexports.in',
-  phone: '8160959023',
-  phoneDisplay: '+91 81609 59023',
-  phoneHref: 'tel:+918160959023',
+  email: 'tanish@venturaexports.in',
   whatsappHref: 'https://wa.me/918160959023',
   location: 'Gujarat, India',
   website: 'venturaexports.in',
@@ -40,10 +37,10 @@ export const footerNav = [
   {
     heading: 'Products',
     links: [
-      { label: 'Cotton Yarn', to: '/yarns#cotton-yarn' },
-      { label: 'Polyester Yarn', to: '/yarns#polyester-yarn' },
-      { label: 'Blended Yarn', to: '/yarns#blended-yarn' },
-      { label: 'Speciality Yarns', to: '/yarns#other-yarns' },
+      { label: 'Cotton Yarn', to: '/yarns' },
+      { label: 'Polyester Yarn', to: '/yarns' },
+      { label: 'Blended Yarn', to: '/yarns' },
+      { label: 'Speciality Yarns', to: '/yarns' },
       { label: 'Fabrics', to: '/fabrics' },
       { label: 'Weaving Accessories', to: '/weaving-accessories' },
     ],
@@ -53,7 +50,7 @@ export const footerNav = [
     links: [
       { label: 'About Us', to: '/about' },
       { label: 'Quality & Packaging', to: '/quality-packaging' },
-      { label: 'Our Approach', to: '/quality-packaging#approach' },
+      { label: 'Our Approach', to: '/quality-packaging', state: { scrollTo: 'approach' } },
       { label: 'Contact', to: '/contact' },
     ],
   },
